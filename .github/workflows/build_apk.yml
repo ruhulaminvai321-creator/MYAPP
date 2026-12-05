@@ -18,8 +18,12 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Accept Android SDK Licenses
-        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+      - name: Accept SDK Licenses
+        run: |
+          mkdir -p "$ANDROID_HOME/licenses"
+          echo "8933bad16c24b865ee4dd2f0b1f789ab4e7baf18" > "$ANDROID_HOME/licenses/android-sdk-license"
+          echo "d56f5187473751e9f9a1b65a78291075670f22c8" >> "$ANDROID_HOME/licenses/android-sdk-license"
+          echo "84831b9409646a918e30573bab4c9c91346d8713" >> "$ANDROID_HOME/licenses/android-sdk-license"
 
       - name: Setup Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
