@@ -18,7 +18,7 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Accept SDK Licenses
+      - name: Accept SDK Licenses Directly
         run: |
           mkdir -p "$ANDROID_HOME/licenses"
           echo "8933bad16c24b865ee4dd2f0b1f789ab4e7baf18" > "$ANDROID_HOME/licenses/android-sdk-license"
