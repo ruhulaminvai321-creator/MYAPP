@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="A1M GLORY BOT"
+            android:textColor="@color/neon_blue"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvEngineBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_neon"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:text="OFFLINE"
+            android:textColor="@color/neon_amber"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Stats Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_card_neon"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/tvStatGlory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="@color/neon_green"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="GLORY"
+                android:textColor="@color/text_secondary"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/tvStatSaved"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="@color/neon_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SAVED IDs"
+                android:textColor="@color/text_secondary"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/tvStatWorkers"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="@color/neon_green"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ACTIVE"
+                android:textColor="@color/text_secondary"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/tvStatMatches"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="@color/neon_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MATCHES"
+                android:textColor="@color/text_secondary"
+                android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Service & Floating Controls -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnStartBg"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/neon_green"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="START ENGINE"
+            android:textColor="@color/bg_dark"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnFloating"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginHorizontal="4dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/neon_blue"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="FLOAT ICON"
+            android:textColor="@color/bg_dark"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnBattery"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/bg_input"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="NO-KILL"
+            android:textColor="@color/neon_blue"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Quick Hub Commands Grid (Wrapped, No Horizontal Scroll) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/cmdGen" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="1 GEN" android:textColor="@color/neon_green" android:textSize="10sp" />
+            <Button android:id="@+id/cmdList" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="2 LIST" android:textColor="@color/neon_blue" android:textSize="10sp" />
+            <Button android:id="@+id/cmdGuildInfo" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="3 G-INFO" android:textColor="@color/neon_blue" android:textSize="10sp" />
+            <Button android:id="@+id/cmdCycle" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="4 CYCLE" android:textColor="@color/neon_blue" android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/cmdGuild" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="5 GUILD" android:textColor="@color/neon_blue" android:textSize="10sp" />
+            <Button android:id="@+id/cmdPlay" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="6 PLAY" android:textColor="@color/neon_green" android:textSize="10sp" />
+            <Button android:id="@+id/cmdMatch" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="7 MATCH" android:textColor="@color/neon_green" android:textSize="10sp" />
+            <Button android:id="@+id/cmdCheck" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="8 CHECK" android:textColor="@color/neon_blue" android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/cmdAdd" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="9 ADD" android:textColor="@color/neon_blue" android:textSize="10sp" />
+            <Button android:id="@+id/cmdGuide" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="0 GUIDE" android:textColor="@color/neon_blue" android:textSize="10sp" />
+            <Button android:id="@+id/cmdQuick" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="AUTO 4" android:textColor="@color/neon_green" android:textSize="10sp" />
+            <Button android:id="@+id/cmdStopBot" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="STOPBOT" android:textColor="@color/neon_red" android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Wizard Quick Replies -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/cmdYes" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="0dp" android:layout_height="30dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="y" android:textColor="@color/neon_green" android:textSize="11sp" />
+            <Button android:id="@+id/cmdNo" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="0dp" android:layout_height="30dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="n" android:textColor="@color/neon_red" android:textSize="11sp" />
+            <Button android:id="@+id/cmdAll" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="0dp" android:layout_height="30dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="all" android:textColor="@color/neon_blue" android:textSize="11sp" />
+            <Button android:id="@+id/cmd2050" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="0dp" android:layout_height="30dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="2050" android:textColor="@color/neon_amber" android:textSize="11sp" />
+            <Button android:id="@+id/cmdMenu" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="0dp" android:layout_height="30dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="menu" android:textColor="@color/text_secondary" android:textSize="11sp" />
+            <Button android:id="@+id/cmdStatus" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="0dp" android:layout_height="30dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="status" android:textColor="@color/neon_blue" android:textSize="11sp" />
+            <Button android:id="@+id/cmdClear" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="0dp" android:layout_height="30dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="clear" android:textColor="@color/text_secondary" android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Live Terminal Console -->
+    <ScrollView
+        android:id="@+id/svTerminal"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_card_neon"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/tvTerminalLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="Initializing A1M Engine..."
+            android:textColor="@color/text_primary"
+            android:textSize="11sp" />
+    </ScrollView>
+
+    <!-- Active Prompt Hint -->
+    <TextView
+        android:id="@+id/tvPromptHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="Prompt: Main Hub (1-0 or command)"
+        android:textColor="@color/neon_green"
+        android:textSize="11sp" />
+
+    <!-- Command Input Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/etCommand"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_card_neon"
+            android:hint="Type 1, Guild UID, gen, play..."
+            android:imeOptions="actionSend"
+            android:inputType="text"
+            android:paddingHorizontal="10dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnSendCmd"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:backgroundTint="@color/neon_blue"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="SEND"
+            android:textColor="@color/bg_dark"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnEnterCmd"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:backgroundTint="@color/neon_green"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="ENTER"
+            android:textColor="@color/bg_dark"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</LinearLayout>

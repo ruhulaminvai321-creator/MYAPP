@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <!-- Collapsed Floating Bubble -->
+    <LinearLayout
+        android:id="@+id/layoutBubble"
+        android:layout_width="54dp"
+        android:layout_height="54dp"
+        android:background="@drawable/bg_floating_bubble"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="A1M"
+            android:textColor="@color/neon_blue"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvBubbleBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0"
+            android:textColor="@color/neon_green"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Expanded Mini Console Window -->
+    <LinearLayout
+        android:id="@+id/layoutPanel"
+        android:layout_width="290dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_floating_panel"
+        android:orientation="vertical"
+        android:padding="8dp"
+        android:visibility="gone">
+
+        <!-- Panel Top Bar -->
+        <LinearLayout
+            android:id="@+id/panelDragBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:id="@+id/tvFloatStats"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="A1M | Glory: 0 | Live: 0"
+                android:textColor="@color/neon_blue"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnFloatHide"
+                android:layout_width="34dp"
+                android:layout_height="26dp"
+                android:layout_marginEnd="4dp"
+                android:backgroundTint="@color/bg_input"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:padding="0dp"
+                android:text="—"
+                android:textColor="@color/neon_green"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnFloatClose"
+                android:layout_width="34dp"
+                android:layout_height="26dp"
+                android:backgroundTint="@color/bg_input"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:padding="0dp"
+                android:text="X"
+                android:textColor="@color/neon_red"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Mini Log Output -->
+        <ScrollView
+            android:id="@+id/svFloatLog"
+            android:layout_width="match_parent"
+            android:layout_height="135dp"
+            android:background="#050811"
+            android:padding="6dp">
+
+            <TextView
+                android:id="@+id/tvFloatLog"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="Waiting for logs..."
+                android:textColor="@color/text_primary"
+                android:textSize="10sp" />
+        </ScrollView>
+
+        <TextView
+            android:id="@+id/tvFloatPrompt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="> Main Hub (1-0)"
+            android:textColor="@color/neon_green"
+            android:textSize="10sp" />
+
+        <!-- Quick Mini Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/fBtn1" android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1" android:backgroundTint="@color/bg_input" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="1" android:textColor="@color/neon_green" android:textSize="10sp" />
+            <Button android:id="@+id/fBtnPlay" android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1" android:backgroundTint="@color/bg_input" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="PLAY" android:textColor="@color/neon_blue" android:textSize="9sp" />
+            <Button android:id="@+id/fBtnStatus" android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1" android:backgroundTint="@color/bg_input" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="STAT" android:textColor="@color/neon_blue" android:textSize="9sp" />
+            <Button android:id="@+id/fBtnStop" android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1" android:backgroundTint="@color/bg_input" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="STOP" android:textColor="@color/neon_red" android:textSize="9sp" />
+            <Button android:id="@+id/fBtnYes" android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1" android:backgroundTint="@color/bg_input" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="y" android:textColor="@color/neon_green" android:textSize="10sp" />
+            <Button android:id="@+id/fBtnMenu" android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1" android:backgroundTint="@color/bg_input" android:insetTop="0dp" android:insetBottom="0dp" android:padding="0dp" android:text="MENU" android:textColor="@color/text_secondary" android:textSize="9sp" />
+        </LinearLayout>
+
+        <!-- Input Bar inside Floating Panel -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etFloatInput"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_weight="1"
+                android:background="#050811"
+                android:hint="Input / Guild UID..."
+                android:inputType="text"
+                android:paddingHorizontal="8dp"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnFloatSend"
+                android:layout_width="52dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="4dp"
+                android:backgroundTint="@color/neon_blue"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:padding="0dp"
+                android:text="SEND"
+                android:textColor="@color/bg_dark"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnFloatEnter"
+                android:layout_width="52dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="4dp"
+                android:backgroundTint="@color/neon_green"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:padding="0dp"
+                android:text="ENTER"
+                android:textColor="@color/bg_dark"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>
