@@ -2,12 +2,13 @@ name: Build A1M Glory Bot Android APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -18,20 +19,8 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Set up Python 3.11 for Chaquopy
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Install build Python dependencies
-        run: python -m pip install --upgrade pip idna certifi charset-normalizer urllib3 requests
-
-      - name: Accept SDK Licenses Directly
-        run: |
-          mkdir -p "$ANDROID_HOME/licenses"
-          echo "8933bad16c24b865ee4dd2f0b1f789ab4e7baf18" > "$ANDROID_HOME/licenses/android-sdk-license"
-          echo "d56f5187473751e9f9a1b65a78291075670f22c8" >> "$ANDROID_HOME/licenses/android-sdk-license"
-          echo "84831b9409646a918e30573bab4c9c91346d8713" >> "$ANDROID_HOME/licenses/android-sdk-license"
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
 
       - name: Setup Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
@@ -39,15 +28,16 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Debug APK
-        run: gradle assembleDebug --stacktrace
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Prepare APK_DOWNLOAD folder
         run: |
           mkdir -p APK_DOWNLOAD
-          cp app/build/outputs/apk/debug/*.apk APK_DOWNLOAD/A1M-GloryBot.apk
+          cp app/build/outputs/apk/debug/app-debug.apk APK_DOWNLOAD/app-debug.apk
+          ls -lh APK_DOWNLOAD/app-debug.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: A1M-GloryBot-APK
-          path: APK_DOWNLOAD/A1M-GloryBot.apk
+          name: A1M-Glory-Bot-APK
+          path: APK_DOWNLOAD/app-debug.apk
