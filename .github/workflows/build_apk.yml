@@ -18,6 +18,14 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Set up Python 3.11 for Chaquopy
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install build Python dependencies
+        run: python -m pip install --upgrade pip idna certifi charset-normalizer urllib3 requests
+
       - name: Accept SDK Licenses Directly
         run: |
           mkdir -p "$ANDROID_HOME/licenses"
