@@ -2,13 +2,12 @@ name: Build A1M Glory Bot Android APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -21,6 +20,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
 
       - name: Setup Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
@@ -28,16 +29,15 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: gradle assembleDebug --stacktrace
 
       - name: Prepare APK_DOWNLOAD folder
         run: |
           mkdir -p APK_DOWNLOAD
-          cp app/build/outputs/apk/debug/app-debug.apk APK_DOWNLOAD/app-debug.apk
-          ls -lh APK_DOWNLOAD/app-debug.apk
+          cp app/build/outputs/apk/debug/*.apk APK_DOWNLOAD/A1M-GloryBot.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: A1M-Glory-Bot-APK
-          path: APK_DOWNLOAD/app-debug.apk
+          name: A1M-GloryBot-APK
+          path: APK_DOWNLOAD/A1M-GloryBot.apk
